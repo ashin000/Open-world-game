@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111d1c">
+<title>Kumari Island — Last Light</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game">
+<canvas id="scene" aria-label="3D island game"></canvas>
+<div id="shade"></div>
+<div class="brand"><span class="mark">K</span><div>KUMARI <b>ISLAND</b><small>LAST LIGHT</small></div></div>
+<section id="lobby" class="lobby">
+ <div class="menu">
+  <div class="eyebrow"><span></span> SOUTHERN FRONTIER</div>
+  <h1>THE LAST<br><i>LIGHT.</i></h1>
+  <p>One island. One survivor. Explore the wild coast and fight to hold the ground.</p>
+  <div class="modes" aria-label="Game mode"><button class="mode selected" data-mode="royale"><b>SOLO ROYALE</b><small>16 survivors · AI opponents</small></button><button class="mode" data-mode="roam"><b>FREE ROAM</b><small>Explore without the storm</small></button></div>
+  <button id="start" class="primary">DEPLOY</button>
+  <div class="menu-footer"><button id="settingsOpen">⚙ Settings</button><button id="helpOpen">Controls</button></div>
+ </div>
+ <aside class="intel"><span>ISLAND MAP</span><canvas id="previewMap" width="240" height="240"></canvas><div><b>5 districts</b><small>Open terrain · Coastal towns</small></div><p id="record">BEST ELIMINATIONS 0</p></aside>
+</section>
+<section id="hud" hidden>
+ <div class="topbar"><div class="counter"><small>ALIVE</small><b id="alive">16</b></div><div class="counter"><small>ELIMS</small><b id="kills">0</b></div><div class="counter zone"><small id="zoneLabel">STORM IN</small><b id="timer">00:32</b></div><button id="pause" aria-label="Pause game">Ⅱ</button></div>
+ <div class="compass" id="compass">N · NE · E</div><div id="location" class="location">VAANAM TOWN</div>
+ <div class="map-wrap"><canvas id="minimap" width="188" height="188"></canvas><small>KUMARI ISLAND</small></div>
+ <div id="feed" class="feed" aria-live="polite"></div>
+ <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i></div><div id="hit">×</div>
+ <div id="message" class="message"></div><div id="damage"></div>
+ <div class="status"><div class="status-head"><b>FIELD OPERATIVE</b><small id="healthText">100 HP</small></div><div class="bar"><i id="health"></i></div><div class="bar armor"><i id="armor"></i></div><div class="inventory"><button id="medkit">✚ <span id="meds">2</span><small>HEAL</small></button><button id="switch">⇄<small>WEAPON</small></button><button id="pickup">＋<small>LOOT</small></button></div></div>
+ <div class="weapon"><small id="gunName">KESTREL AR</small><div><b id="ammo">30</b><span id="reserve">/ 120</span></div><button id="reload">⟳ RELOAD</button></div>
+ <div id="touchControls"><div id="joystick"><i id="stick"></i></div><div class="actions"><button id="jump">↑<small>JUMP</small></button><button id="sprint">»<small>RUN</small></button><button id="fire">⊙<small>FIRE</small></button></div></div>
+ <div class="desktop-hint">WASD MOVE · MOUSE AIM · R RELOAD · E LOOT · H HEAL · SPACE JUMP</div>
+</section>
+<div id="dialog" class="dialog" hidden><div class="panel"><h2 id="dialogTitle">SETTINGS</h2><div id="dialogContent"></div><button class="primary" id="dialogClose">BACK</button></div></div>
+<div id="result" class="dialog" hidden><div class="panel result"><span id="resultLabel">MATCH COMPLETE</span><h2 id="resultTitle">ISLAND SECURED</h2><p id="resultStats"></p><button class="primary" id="retry">PLAY AGAIN</button><button id="home">RETURN TO LOBBY</button></div></div>
+<div id="error" class="dialog" hidden><div class="panel"><h2>Game unavailable</h2><p id="errorMessage"></p></div></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
